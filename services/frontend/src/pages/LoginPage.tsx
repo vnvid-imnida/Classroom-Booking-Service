@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useNavigate, useLocation, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Box, Paper, TextField, Button, Typography, Alert, Stack, Link, Divider,
+  Box, Paper, TextField, Button, Typography, Alert, Stack, Divider,
 } from '@mui/material';
 import { useAuth } from '../auth/AuthContext';
 import { TEST_EMAIL, TEST_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD } from '../api/mock';
+import { getApiErrorMessage } from '../utils/apiError';
 
 export default function LoginPage() {
   const { login, isAuthenticated, isLoading } = useAuth();
@@ -14,6 +15,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  if (isLoading) {
+    return null;
+  }
 
   if (isAuthenticated) {
     const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? '/schedule';
@@ -28,17 +33,13 @@ export default function LoginPage() {
       await login(email, password);
       navigate('/schedule', { replace: true });
     } catch (err) {
-      const message =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        (err as Error)?.message ||
-        'Не удалось войти. Проверьте email и пароль.';
-      setError(message);
+      setError(getApiErrorMessage(err, 'Не удалось войти. Проверьте email и пароль.'));
     } finally {
       setSubmitting(false);
     }
   };
 
-  const useUser  = () => { setEmail(TEST_EMAIL);  setPassword(TEST_PASSWORD);  setError(null); };
+  const useUser = () => { setEmail(TEST_EMAIL); setPassword(TEST_PASSWORD); setError(null); };
   const useAdmin = () => { setEmail(ADMIN_EMAIL); setPassword(ADMIN_PASSWORD); setError(null); };
 
   return (
@@ -48,7 +49,7 @@ export default function LoginPage() {
           Вход в систему
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-          Введите учётные данные СПбПУ
+          Введите учётные данные СПбПУ. Для Telegram-бота используйте /login в чате.
         </Typography>
 
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
@@ -80,9 +81,9 @@ export default function LoginPage() {
             >
               {submitting ? 'Входим...' : 'Войти'}
             </Button>
-            <Link href="#" variant="body2" sx={{ textAlign: 'center' }}>
-              Забыли пароль?
-            </Link>
+            <Typography variant="body2" sx={{ textAlign: 'center' }}>
+              Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+            </Typography>
           </Stack>
         </form>
 
