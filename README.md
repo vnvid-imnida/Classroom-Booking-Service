@@ -1,8 +1,14 @@
+![Classroom booking website: login, schedule, room search, booking form, and account](docs/preview.gif)
+
 # Classroom Booking Service
 
 A classroom booking service for Peter the Great St. Petersburg Polytechnic University (SPbPU). Students and staff can search for a free room, send a booking request, and follow its status on the website or in Telegram. The timetable is kept in sync with the university schedule, so a room occupied by a class is not offered as free.
 
 This is a team course project. The course report lists Diana Safina, Maya Elich and Roman Berdyansky. The interface is in Russian.
+
+## Preview
+
+The animation is a local run of the website: login, schedule, free-room search, the booking form, and the account page.
 
 ## Roles
 
