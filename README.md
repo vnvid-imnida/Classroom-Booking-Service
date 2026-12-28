@@ -2,7 +2,19 @@
 
 A classroom booking service for Peter the Great St. Petersburg Polytechnic University (SPbPU). Students and staff can search for a free room, send a booking request, and follow its status on the website or in Telegram. The timetable is kept in sync with the university schedule, so a room occupied by a class is not offered as free.
 
-This is a team course project by Diana Safina and Maya Elich. The interface is in Russian.
+This is a team course project. The course report lists Diana Safina, Maya Elich and Roman Berdyansky. The interface is in Russian.
+
+## Roles
+
+Roles below follow the commit history and the files in this repository.
+
+| Person | What the history shows |
+|--------|------------------------|
+| Diana Safina | Backend API, shared login rules, Telegram bot, RUZ parser and cancellation of a manual booking when a class appears, email and Telegram notifications from the backend, and later changes to the website: real API, search, cabinet, admin rooms |
+| Maya Elich | First version of the React and TypeScript website, and the npm lockfile. She also merged several pull requests |
+| Developer `<dev@spbpu.ru>` | Repository setup, Docker Compose, process notes, the Go notification service and the Kafka test generator |
+
+Roman Berdyansky is named in the course report. No commit in this repository uses that name, so his part is not assigned here.
 
 ## What it does
 
@@ -35,7 +47,6 @@ Infrastructure in `docker-compose.yaml`: PostgreSQL, Redis, Kafka and ZooKeeper.
 ```bash
 git clone https://github.com/vnvid-imnida/Classroom-Booking-Service.git
 cd Classroom-Booking-Service
-git checkout develop
 cp .env.example .env
 ```
 
