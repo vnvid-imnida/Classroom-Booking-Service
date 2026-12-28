@@ -1,50 +1,49 @@
 # Notification service (`services/notification`)
 
-Go-сервис: consumer Kafka → сохранение уведомления в БД → опционально Telegram.
+A Go service: it consumes Kafka messages, stores a notification in the database, and can send it to Telegram.
 
-Порт: **8084** · Compose-сервис: `notification-service`
+Port: **8084**. Compose service: `notification-service`.
 
-## Статус в проекте
+## Role in the project
 
-Слушает топики вроде `booking.created`, `booking.updated`, `booking.cancelled`, `schedule.synced`, `schedule.conflict`.
+It listens to topics such as `booking.created`, `booking.updated`, `booking.cancelled`, `schedule.synced` and `schedule.conflict`.
 
-**Продакшен-путь уведомлений сейчас другой:** backend шлёт email/Telegram напрямую (`booking_notify` + `telegram_utils`).  
-Этот сервис полезен для Kafka-пайплайна и нагрузочных/интеграционных тестов (см. [`message-generator`](../message-generator/README.md)).
+Live booking notifications currently go another way: the backend sends email and Telegram directly (`booking_notify` and `telegram_utils`). This service is used for the Kafka pipeline and for load or integration checks. See [`message-generator`](../message-generator/README.md).
 
-## Структура
+## Structure
 
 ```text
 cmd/notification-service/main.go
 internal/config/
-internal/kafka/          # consumer
-internal/notification/   # Manager + Telegram send
+internal/kafka/          consumer
+internal/notification/   Manager and Telegram send
 internal/database/
 internal/models/
 ```
 
 ## HTTP
 
-| Путь | Описание |
-|------|----------|
-| `GET /health` | liveness |
-| `GET /status` | состояние consumer |
-| `GET /metrics` | простые метрики |
+| Path | Purpose |
+|------|---------|
+| `GET /health` | Liveness |
+| `GET /status` | Consumer state |
+| `GET /metrics` | Simple metrics |
 
-## Переменные окружения
+## Environment
 
-| Переменная | Описание |
-|------------|----------|
-| `DATABASE_URL` | Postgres |
-| `KAFKA_BOOTSTRAP_SERVERS` | брокеры |
-| `KAFKA_GROUP_ID` | consumer group |
-| `KAFKA_TOPICS` | список топиков через запятую |
-| `TELEGRAM_BOT_TOKEN` | токен бота |
-| `TELEGRAM_CHAT_ID` | fallback chat (broadcast / debug) |
-| `TELEGRAM_ENABLED` | включить отправку в TG |
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` | PostgreSQL |
+| `KAFKA_BOOTSTRAP_SERVERS` | Brokers |
+| `KAFKA_GROUP_ID` | Consumer group |
+| `KAFKA_TOPICS` | Comma-separated topic list |
+| `TELEGRAM_BOT_TOKEN` | Bot token |
+| `TELEGRAM_CHAT_ID` | Fallback chat for broadcast or debug |
+| `TELEGRAM_ENABLED` | Enable Telegram sending |
 | `REDIS_URL` | Redis |
-| `MAX_RETRIES`, `MESSAGE_PROCESSING_TIMEOUT` | устойчивость обработки |
+| `MAX_RETRIES`, `MESSAGE_PROCESSING_TIMEOUT` | Processing limits |
 
-## Запуск
+## Run
 
 ```bash
 docker compose up -d --build notification-service
@@ -52,4 +51,4 @@ docker compose up -d --build notification-service
 curl http://localhost:8084/health
 ```
 
-Kafka UI (если поднят): http://localhost:8080
+Kafka UI, when it is running: http://localhost:8080

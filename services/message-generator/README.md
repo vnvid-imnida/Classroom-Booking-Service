@@ -1,30 +1,28 @@
 # Message generator (`services/message-generator`)
 
-Тестовый продюсер Kafka: шлёт фейковые события бронирований/расписания в топики notification-сервиса.
+A test Kafka producer. It sends fake booking and timetable events to the topics used by the notification service.
 
-Compose-сервис: `generator` · **профиль** `generator` (по умолчанию не стартует).
+Compose service: `generator`. It starts only with the `generator` profile.
 
-## Назначение
+## Purpose
 
-- Проверка consumer'а `notification-service` без реального backend
-- Демо пайплайна Kafka → notify
+- Check the `notification-service` consumer without the real backend
+- Show the Kafka-to-notification path
 
-**Не для продакшена.** Реальные статусные уведомления идут из backend.
+This service is not part of normal operation. Live status notifications are sent by the backend.
 
-## События
+## Events
 
-Генерирует сообщения по схеме топиков (`booking.created`, `booking.updated`, `booking.cancelled`, и др.) с тестовыми `user_id` / `telegram_id` / слотами между парами.
+It generates messages for the topic schema (`booking.created`, `booking.updated`, `booking.cancelled` and others) with test `user_id`, `telegram_id` and time slots between classes.
 
-## Запуск
+## Run
 
 ```bash
-# вместе с Kafka + notification
 docker compose --profile generator up --build generator
 
-# или разово
 docker compose --profile generator run --rm generator
 ```
 
-Env: `KAFKA_BOOTSTRAP_SERVERS` (в compose: `kafka:9092`).
+Environment: `KAFKA_BOOTSTRAP_SERVERS`. In Compose this is `kafka:9092`.
 
-Перед прогоном убедитесь, что `notification-service` запущен и при необходимости `TELEGRAM_ENABLED=true` с валидным токеном.
+Before a run, `notification-service` should be up. If Telegram sending is needed, set `TELEGRAM_ENABLED=true` and a valid token.

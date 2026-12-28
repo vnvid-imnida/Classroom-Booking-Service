@@ -1,59 +1,59 @@
 # Telegram bot (`services/telegram-frontend`)
 
-Aiogram-бот для бронирования: вход, заявки, кабинет, модерация. Вся бизнес-логика — через backend API.
+An aiogram bot for booking: sign-in, requests, the personal cabinet and moderation. Booking rules stay in the backend API.
 
-Порт health: **8090** · Compose-сервис: `telegram`
+Health port: **8090**. Compose service: `telegram`.
 
-Подробнее про логин: [`docs/BOT_LOGIN.md`](../../docs/BOT_LOGIN.md).
+Login details are in [`docs/BOT_LOGIN.md`](../../docs/BOT_LOGIN.md).
 
-## Возможности
+## Features
 
-- Регистрация / вход (те же `/api/v1/auth/*`, что у сайта)
-- Привязка Telegram по email+пароль или `/start link_<token>`
-- Поиск свободных аудиторий и подача заявки
-- Личный кабинет: активные / архивные, отмена
-- Модерация заявок (роли admin / dispatcher)
-- Без воскресений (как на сайте)
+- Registration and login through the same `/api/v1/auth/*` endpoints as the website
+- Link Telegram with email and password, or with `/start link_<token>`
+- Search for free rooms and submit a request
+- Personal cabinet: active and archived bookings, cancel
+- Request moderation for admin and dispatcher roles
+- Sunday bookings are rejected, as on the website
 
-## Структура
+## Structure
 
 ```text
-main.py                 # бот + /health
-bot/config.py           # env
-bot/api/client.py       # HTTP к backend
-bot/handlers/           # booking, cabinet, moderation, common
-bot/middleware/auth.py  # проверка привязки telegram_id
+main.py                 bot and /health
+bot/config.py           environment
+bot/api/client.py       HTTP calls to the backend
+bot/handlers/           booking, cabinet, moderation, common
+bot/middleware/auth.py  checks that telegram_id is linked
 bot/keyboards.py
-bot/states.py           # FSM
+bot/states.py           FSM
 ```
 
-Сборка: context `./services` (доступ к пакету `auth` для доменов/сообщений).
+The Docker build context is `./services`, so the bot can use the `auth` package for domains and messages.
 
-## Переменные окружения
+## Environment
 
-| Переменная | Описание |
-|------------|----------|
-| `TELEGRAM_BOT_TOKEN` | токен @BotFather (**обязателен**) |
-| `BACKEND_URL` | API (в compose: `http://backend:8083`) |
-| `FRONTEND_URL` | ссылка на сайт для подсказок регистрации |
-| `SERVICE_PORT` / health | по умолчанию `8090` |
+| Variable | Purpose |
+|----------|---------|
+| `TELEGRAM_BOT_TOKEN` | Token from @BotFather, required |
+| `BACKEND_URL` | API address. In Compose: `http://backend:8083` |
+| `FRONTEND_URL` | Website link shown during registration |
+| `SERVICE_PORT` | Health port, default `8090` |
 
-## Запуск
+## Run
 
 ```bash
-# Docker
 docker compose up -d --build telegram
+```
 
-# Локально (удобно при разработке бота)
-# Терминал 1: backend уже запущен
-# Терминал 2:
+For local bot work, start the backend first, then:
+
+```bash
 cd services/telegram-frontend
 python main.py
 ```
 
-Команды бота: `/start`, `/login`, `/logout`, `/help`.
+Bot commands: `/start`, `/login`, `/logout`, `/help`.
 
-## Замечания
+## Notes
 
-- Прокси-переменные (`HTTP_PROXY` и т.п.) снимаются при старте — иначе ломается `api.telegram.org` и localhost.
-- Уведомления о статусе заявки шлёт **backend** (`telegram_utils`), не сам бот.
+- Proxy variables such as `HTTP_PROXY` are cleared at startup. Otherwise calls to `api.telegram.org` and to localhost fail.
+- Status notifications are sent by the backend (`telegram_utils`), not by this bot.
