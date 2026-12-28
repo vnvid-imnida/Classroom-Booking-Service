@@ -12,7 +12,7 @@ Roles below follow the commit history and the files in this repository.
 |--------|------------------------|
 | Diana Safina | Backend API, shared login rules, Telegram bot, RUZ parser and cancellation of a manual booking when a class appears, email and Telegram notifications from the backend, and later changes to the website: real API, search, cabinet, admin rooms |
 | Maya Elich | First version of the React and TypeScript website, and the npm lockfile. She also merged several pull requests |
-| Developer `<dev@spbpu.ru>` | Repository setup, Docker Compose, process notes, the Go notification service and the Kafka test generator |
+| Matvey Shmonov | Developer. Repository setup, Docker Compose, process notes, the Go notification service and the Kafka test generator. His commits use the name Developer `<dev@spbpu.ru>` |
 
 Roman Berdyansky is named in the course report. No commit in this repository uses that name, so his part is not assigned here.
 
