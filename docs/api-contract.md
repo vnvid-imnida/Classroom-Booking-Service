@@ -73,8 +73,8 @@ Env:
 Legacy Telegram register:
 ```json
 {
-  "telegram_id": 1333800382,
-  "telegram_username": "@user",
+  "telegram_id": 100000001,
+  "telegram_username": "@demo_teacher",
   "full_name": "Иван Иванов"
 }
 ```

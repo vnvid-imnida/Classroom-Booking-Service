@@ -11,7 +11,7 @@ SET name = EXCLUDED.name,
 
 INSERT INTO users (telegram_id, telegram_username, full_name, role)
 VALUES
-    (1333800382, '@Koshsky', '@Koshsky', 'TEACHER')
+    (100000001, '@demo_teacher', '@demo_teacher', 'TEACHER')
 ON CONFLICT (telegram_id) DO UPDATE
 SET telegram_username = EXCLUDED.telegram_username,
     full_name = EXCLUDED.full_name,

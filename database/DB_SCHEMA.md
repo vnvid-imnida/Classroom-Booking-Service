@@ -48,7 +48,7 @@ buildings (1) -------------------< rooms
 Поля:
 - `id` (PK, UUID): стабильный внутренний идентификатор.
 - `telegram_id` (UNIQUE): числовой ID пользователя Telegram.
-- `telegram_username` (UNIQUE): username пользователя Telegram (например, `@Koshsky`).
+- `telegram_username` (UNIQUE): username пользователя Telegram (например, `@demo_teacher`).
 - `full_name`: отображаемое имя.
 - `role`: роль в бизнес-процессе.
 - `is_active`: мягкое отключение без потери истории.
